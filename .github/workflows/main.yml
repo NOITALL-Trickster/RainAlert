@@ -20,13 +20,15 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
+          
       - name: Install dependencies
         run: |
           pip install -r requirements.txt
 
       - name: Run Python script
         env:
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          API_KEY: ${{ secrets.API_KEY }}
+          ACCOUNT_SSID: ${{ secrets.ACCOUNT_SSID }}
+          AUTH_TOKEN: ${{ secrets.AUTH_TOKEN}}
         run: |
           python main.py
